@@ -16,3 +16,10 @@ jobs:
     permissions:
       contents: read
     uses: FelipeFuhr/ffreis-workflows-go/.github/workflows/go-security.yml@c3d274cf44074f49908948305861c74714cdc9d9 # v1.3.0
+    with:
+      # Explicit override: this pinned ref's go-version input defaults to
+      # the bare string "1.25" and feeds straight into govulncheck-action's
+      # go-version-input (no go.mod awareness at this ref) — below this
+      # module's own `go 1.26.0` floor under GOTOOLCHAIN=local.
+      go-version: "1.26.12"
+      working-directory: "."
