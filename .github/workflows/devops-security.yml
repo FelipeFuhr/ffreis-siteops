@@ -72,7 +72,14 @@ jobs:
       contents: read
     uses: FelipeFuhr/ffreis-workflows-go/.github/workflows/go-security.yml@c3d274cf44074f49908948305861c74714cdc9d9 # v1.3.0
     with:
-      go-version: "1.25.13"
+      # At this pinned ref the reusable workflow feeds this value straight
+      # into govulncheck-action's go-version-input (no dedicated
+      # govulncheck-go-version input exists yet at v1.3.0) — it IS the
+      # govulncheck scan's Go toolchain, independent of this module's own
+      # go.mod toolchain line. 1.25.13 was below this module's `go 1.26.0`
+      # floor and predates the go1.26.10 fix for GO-2026-6809 (plus
+      # GO-2026-7052/7051/7049/6859, all fixed by go1.26.12).
+      go-version: "1.26.12"
       working-directory: "."
 
   semgrep:
