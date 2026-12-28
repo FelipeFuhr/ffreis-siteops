@@ -8,7 +8,5 @@ remotes:
 pre-push:
   parallel: false
   commands:
-    quality-gates:
-      run: make quality-gates
     generated-drift:
       run: make hook-generated-drift

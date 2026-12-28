@@ -26,7 +26,7 @@ jobs:
       contents: read
     uses: FelipeFuhr/ffreis-workflows-go/.github/workflows/go-mod-tidy-check.yml@c3d274cf44074f49908948305861c74714cdc9d9 # v1.3.0
     with:
-      go-version: "1.25.13"
+      go-version: "1.26.12"
       working-directory: "."
 
   fmt:
@@ -34,7 +34,7 @@ jobs:
       contents: read
     uses: FelipeFuhr/ffreis-workflows-go/.github/workflows/go-fmt.yml@c3d274cf44074f49908948305861c74714cdc9d9 # v1.3.0
     with:
-      go-version: "1.25.13"
+      go-version: "1.26.12"
       working-directory: "."
 
   lint:
@@ -47,7 +47,7 @@ jobs:
       pull-requests: read
     uses: FelipeFuhr/ffreis-workflows-go/.github/workflows/go-lint.yml@c3d274cf44074f49908948305861c74714cdc9d9 # v1.3.0
     with:
-      go-version: "1.25.13"
+      go-version: "1.26.12"
       working-directory: "."
 
   test:
@@ -64,5 +64,5 @@ jobs:
       id-token: write
     uses: FelipeFuhr/ffreis-workflows-go/.github/workflows/go-test.yml@c3d274cf44074f49908948305861c74714cdc9d9 # v1.3.0
     with:
-      go-version: "1.25.13"
+      go-version: "1.26.12"
       working-directory: "."
